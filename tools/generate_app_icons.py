@@ -80,8 +80,9 @@ def main():
         os.makedirs(os.path.dirname(ICNS), exist_ok=True)
         run("iconutil", "-c", "icns", iconset, "-o", ICNS)
 
-        # Runtime window icon
+        # Runtime window icon (without ICC profile: plain sRGB PNG is safest for Qt)
         resize(master, PNG, 256)
+        run("sips", "--deleteColorManagementProperties", PNG)
     finally:
         shutil.rmtree(tmp)
     for p in (ICO, ICNS, PNG):

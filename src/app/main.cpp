@@ -56,8 +56,12 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationVersion(QStringLiteral(GB_VERSION));
 
     QGuiApplication app(argc, argv);
-    // Window / taskbar icon at runtime (the executable also embeds it, see platform/).
+#ifndef Q_OS_MACOS
+    // Window / taskbar icon at runtime (Windows also embeds it in the .exe, see platform/).
+    // Not on macOS: the Dock uses the bundle's AppIcon.icns, and setting a window icon there
+    // crashes in Qt 6.11 (QImage::toCGImage) for some PNG colour profiles.
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/qml/ThomisGaragenBand/icons/appicon.png")));
+#endif
     QQuickStyle::setStyle(QStringLiteral("Fusion"));
     QGuiApplication::setPalette(darkPalette());
 
