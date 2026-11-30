@@ -56,6 +56,8 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationVersion(QStringLiteral(GB_VERSION));
 
     QGuiApplication app(argc, argv);
+    // Window / taskbar icon at runtime (the executable also embeds it, see platform/).
+    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/qml/ThomisGaragenBand/icons/appicon.png")));
     QQuickStyle::setStyle(QStringLiteral("Fusion"));
     QGuiApplication::setPalette(darkPalette());
 

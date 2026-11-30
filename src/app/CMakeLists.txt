@@ -66,7 +66,17 @@ qt_add_qml_module(ThomisGaragenBand
         icons/stop.svg
         icons/tostart.svg
         icons/waveform.svg
+        icons/appicon.png
 )
+
+# Application icon (trumpet). Regenerate with tools/generate_app_icons.py.
+if(WIN32)
+    target_sources(ThomisGaragenBand PRIVATE platform/windows/app.rc)
+elseif(APPLE)
+    set(GB_APP_ICON ${CMAKE_CURRENT_SOURCE_DIR}/platform/macos/AppIcon.icns)
+    target_sources(ThomisGaragenBand PRIVATE ${GB_APP_ICON})
+    set_source_files_properties(${GB_APP_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+endif()
 
 target_include_directories(ThomisGaragenBand PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/ui)
 target_compile_definitions(ThomisGaragenBand PRIVATE GB_VERSION="${PROJECT_VERSION}")
@@ -88,6 +98,7 @@ set_target_properties(ThomisGaragenBand PROPERTIES
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE_INFO_PLIST ${PROJECT_SOURCE_DIR}/cmake/Info.plist.in
+    MACOSX_BUNDLE_ICON_FILE AppIcon
 )
 
 # ---- Deployment -------------------------------------------------------------

@@ -49,6 +49,9 @@ build\src\app\ThomisGaragenBand.exe
 
 Run the tests with `ctest --test-dir build --output-on-failure`.
 
+The application icon (a trumpet) is generated from `src/app/icons/app/trumpet.svg`
+with `python3 tools/generate_app_icons.py`, which writes the `.ico`, `.icns` and `.png` files.
+
 **Cross-compiling for Windows** from macOS or Linux works with
 [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) and Qt's `win64_llvm_mingw` package:
 see `cmake/toolchains/llvm-mingw-x86_64.cmake`. The GitHub workflow

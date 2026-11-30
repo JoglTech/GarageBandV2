@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Thomis GaragenBand app icon: a golden trumpet on the app's blue. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f86d8"/>
+      <stop offset="1" stop-color="#1f3766"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1b0"/>
+      <stop offset="0.45" stop-color="#f4c542"/>
+      <stop offset="1" stop-color="#b9831a"/>
+    </linearGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6cc4e"/>
+      <stop offset="1" stop-color="#ffe58a"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="32" y="32" width="960" height="960" rx="210" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="210" fill="url(#shine)"/>
+
+  <g transform="translate(0 40)">
+    <!-- tubing: dark outline first, gold on top -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M190 472 H700 M432 472 V600 Q432 640 472 640 H624 Q664 640 664 600 V472"
+            stroke="#6b4a0e" stroke-width="58"/>
+      <path d="M190 472 H700 M432 472 V600 Q432 640 472 640 H624 Q664 640 664 600 V472"
+            stroke="url(#gold)" stroke-width="38"/>
+    </g>
+
+    <!-- bell -->
+    <path d="M690 446 C770 440 820 400 890 300 L890 644 C820 544 770 504 690 498 Z"
+          fill="url(#bell)" stroke="#6b4a0e" stroke-width="12" stroke-linejoin="round"/>
+    <ellipse cx="890" cy="472" rx="26" ry="172" fill="#d79f2a" stroke="#6b4a0e" stroke-width="12"/>
+
+    <!-- mouthpiece -->
+    <path d="M118 448 Q150 456 196 462 V482 Q150 488 118 496 Z" fill="url(#gold)" stroke="#6b4a0e" stroke-width="10"
+          stroke-linejoin="round"/>
+
+    <!-- valves with finger buttons -->
+    <g stroke="#6b4a0e" stroke-width="10">
+      <rect x="470" y="410" width="44" height="200" rx="10" fill="url(#gold)"/>
+      <rect x="532" y="410" width="44" height="200" rx="10" fill="url(#gold)"/>
+      <rect x="594" y="410" width="44" height="200" rx="10" fill="url(#gold)"/>
+      <rect x="482" y="368" width="20" height="44" fill="#e9b93a"/>
+      <rect x="544" y="368" width="20" height="44" fill="#e9b93a"/>
+      <rect x="606" y="368" width="20" height="44" fill="#e9b93a"/>
+      <ellipse cx="492" cy="362" rx="26" ry="12" fill="#fff1b0"/>
+      <ellipse cx="554" cy="362" rx="26" ry="12" fill="#fff1b0"/>
+      <ellipse cx="616" cy="362" rx="26" ry="12" fill="#fff1b0"/>
+    </g>
+  </g>
+</svg>

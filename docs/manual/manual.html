@@ -1,0 +1,324 @@
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Thomis GaragenBand – Benutzerhandbuch</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm;
+        @bottom-center { content: counter(page); font: 9pt -apple-system, 'Segoe UI', Helvetica, sans-serif; color: #888; } }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.5 -apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1d1d1f; margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: 19pt; margin: 0 0 10px; color: #1b3d73; border-bottom: 2px solid #d7e3f5; padding-bottom: 6px; }
+h3 { font-size: 12.5pt; margin: 16px 0 6px; color: #1b3d73; break-after: avoid; }
+h2 { break-after: avoid; }
+.chap { display: inline-block; background: #2f7cf6; color: #fff; border-radius: 6px; padding: 0 9px; margin-right: 8px; }
+section { margin-bottom: 14px; }
+.pagebreak { break-before: page; }
+.nobreak { break-inside: avoid; }
+figure { margin: 10px auto 12px; break-inside: avoid; }
+figcaption { font-size: 9pt; color: #555; text-align: center; margin-top: 5px; }
+.shot { position: relative; width: 100%; background-repeat: no-repeat; border-radius: 6px;
+        box-shadow: 0 1px 6px rgba(0,0,0,.35); border: 1px solid #111; }
+.marker { position: absolute; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%;
+          background: #ff9f0a; color: #000; font: bold 10.5pt/20px -apple-system, 'Segoe UI', sans-serif; text-align: center;
+          border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.marker.inline { position: static; transform: none; display: inline-block; }
+table { border-collapse: collapse; }
+.legend { width: 100%; margin: 4px 0 8px; font-size: 9.8pt; break-inside: avoid; }
+.legend td { padding: 3px 6px; vertical-align: top; border-bottom: 1px solid #eef1f6; }
+.legend td.num { width: 30px; }
+.legend td:nth-child(2) { white-space: nowrap; width: 1%; }
+.simple { width: 100%; font-size: 9.8pt; margin: 6px 0 10px; break-inside: avoid; }
+.simple th { text-align: left; background: #eaf1fb; color: #1b3d73; padding: 5px 7px; }
+.simple td { padding: 4px 7px; border-bottom: 1px solid #eef1f6; }
+.keys td:last-child { white-space: nowrap; }
+kbd { display: inline-block; min-width: 18px; padding: 0 5px; margin: 0 1px; border: 1px solid #b9bec7; border-bottom-width: 2px;
+      border-radius: 4px; background: #f6f7f9; font: 9pt/16px -apple-system, 'Segoe UI', sans-serif; text-align: center; }
+.ui { font-family: Menlo, Consolas, monospace; font-size: 9.2pt; background: #eef2f8; padding: 0 4px; border-radius: 3px; }
+.box { border-radius: 6px; padding: 8px 11px; margin: 10px 0; font-size: 9.8pt; break-inside: avoid; }
+.box.tip { background: #eaf7ee; border-left: 4px solid #34a853; }
+.box.note { background: #eaf1fb; border-left: 4px solid #2f7cf6; }
+.box.warn { background: #fdf1e7; border-left: 4px solid #ff9f0a; }
+ol.steps li { margin-bottom: 5px; }
+pre { background: #f4f6f9; border-radius: 6px; padding: 8px 12px; font-size: 9.3pt; }
+.small { font-size: 9pt; color: #555; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+#library .two { grid-template-columns: 38% 1fr; break-inside: avoid; }
+.faq dt { font-weight: bold; margin-top: 10px; color: #1b3d73; }
+.faq dd { margin: 2px 0 0 0; }
+.end { text-align: center; font-size: 13pt; color: #1b3d73; margin-top: 30px; }
+.toc ol { font-size: 12pt; line-height: 1.9; }
+.toc a { color: #1d1d1f; text-decoration: none; }
+.cover { height: 255mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+         background: linear-gradient(160deg, #3a62a8 0%, #233c6c 100%); color: #fff; border-radius: 10px; margin: 0; }
+.cover h1 { font-size: 38pt; margin: 18px 0 6px; }
+.cover .subtitle { font-size: 16pt; opacity: .9; margin: 0 0 30px; }
+.cover-text { font-size: 12pt; opacity: .85; }
+.cover-foot { margin-top: 60px; font-size: 10pt; opacity: .7; }
+.cover-logo { width: 160px; height: 160px; }
+.toc { break-before: page; }
+</style></head><body>
+<section class="cover">
+  <img class="cover-logo" src="../../src/app/icons/app/trumpet.svg" alt="">
+  <h1>Thomis GaragenBand</h1>
+  <p class="subtitle">Benutzerhandbuch &ndash; Schnellstart</p>
+  <p class="cover-text">Aufnehmen, arrangieren, mischen und exportieren &ndash;<br>
+  alles, was du für deinen ersten Song brauchst.</p>
+  <p class="cover-foot">Version 1.0 &middot; macOS und Windows</p>
+</section>
+
+<section class="toc">
+  <h2>Inhalt</h2>
+  <ol>
+    <li><a href="#start">Installation und Start</a></li>
+    <li><a href="#overview">Das Hauptfenster im Überblick</a></li>
+    <li><a href="#quick">Dein erster Song in 6 Schritten</a></li>
+    <li><a href="#transport">Abspielen, Cycle und LCD</a></li>
+    <li><a href="#tracks">Spuren</a></li>
+    <li><a href="#record">Aufnehmen</a></li>
+    <li><a href="#import">Audiodateien importieren</a></li>
+    <li><a href="#regions">Regionen bearbeiten</a></li>
+    <li><a href="#smart">Klang formen: Smart Controls</a></li>
+    <li><a href="#library">Die Library (Patches)</a></li>
+    <li><a href="#save">Speichern und Öffnen</a></li>
+    <li><a href="#export">Song exportieren</a></li>
+    <li><a href="#keys">Tastenkürzel</a></li>
+    <li><a href="#help">Tipps und Problemlösung</a></li>
+  </ol>
+  <div class="box note"><b>Hinweis:</b> In diesem Handbuch steht <kbd>⌘</kbd> für die Befehlstaste am Mac. Unter Windows verwendest du stattdessen <kbd>Strg</kbd>, und statt <kbd>⌥</kbd> (Option) die Taste <kbd>Alt</kbd>. Die Beschriftungen in der App sind englisch &ndash; im Text stehen sie in <span class='ui'>dieser Schrift</span>.</div>
+</section>
+
+<section id="start">
+  <h2><span class="chap">1</span> Installation und Start</h2>
+  <h3>macOS</h3>
+  <p>Starte <span class="ui">ThomisGaragenBand.app</span> per Doppelklick. Beim ersten Aufnehmen fragt macOS,
+  ob die App das Mikrofon verwenden darf &ndash; bitte <b>erlauben</b>, sonst kann nichts aufgenommen werden.</p>
+  <h3>Windows</h3>
+  <ol>
+    <li>Die heruntergeladene ZIP-Datei mit Rechtsklick &rarr; <b>Alle extrahieren&hellip;</b> entpacken.</li>
+    <li>Im entpackten Ordner <span class="ui">bin</span> öffnen und <span class="ui">ThomisGaragenBand.exe</span> starten.</li>
+    <li>Erscheint &bdquo;Der Computer wurde durch Windows geschützt&ldquo;: <b>Weitere Informationen &rarr; Trotzdem ausführen</b>.</li>
+  </ol>
+  <div class="box note"><b>Hinweis:</b> Beim Start öffnet sich ein neuer, leerer Song mit einer Audiospur. Die App verwendet automatisch das Standard-Audiogerät deines Computers (Lautsprecher bzw. Kopfhörer und Mikrofon).</div>
+</section>
+
+<section id="overview" class="pagebreak">
+  <h2><span class="chap">2</span> Das Hauptfenster im Überblick</h2>
+  <figure style="width:100%"><div class="shot" style="aspect-ratio:1480/920;background-image:url(images/overview.jpg);background-size:100.000% auto;background-position:0.000% 0.000%"><span class="marker" style="left:8.38%;top:17.39%">1</span><span class="marker" style="left:36.49%;top:5.11%">2</span><span class="marker" style="left:64.86%;top:1.52%">3</span><span class="marker" style="left:87.16%;top:1.52%">4</span><span class="marker" style="left:20.00%;top:7.83%">5</span><span class="marker" style="left:28.38%;top:11.96%">6</span><span class="marker" style="left:58.11%;top:6.96%">7</span><span class="marker" style="left:62.84%;top:25.00%">8</span><span class="marker" style="left:72.30%;top:82.61%">9</span><span class="marker" style="left:7.03%;top:3.04%">10</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Library</b></td><td>Klangvorlagen (Patches) für die ausgewählte Spur.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Transport</b></td><td>Zurück, Vor, Anfang, Play/Stop, Aufnahme, Cycle.</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>LCD</b></td><td>Position (Takt.Schlag), Tempo, Taktart und Tonart.</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Master-Lautstärke</b></td><td>Gesamtlautstärke mit Pegelanzeige.</td></tr><tr><td class="num"><span class="marker inline">5</span></td><td><b>Neue Spur</b></td><td>Fügt eine Audiospur hinzu.</td></tr><tr><td class="num"><span class="marker inline">6</span></td><td><b>Spur-Header</b></td><td>Name, Mute, Solo, Aufnahme, Monitoring, Lautstärke, Panorama.</td></tr><tr><td class="num"><span class="marker inline">7</span></td><td><b>Lineal</b></td><td>Taktnummern; oben der gelbe Cycle-Bereich.</td></tr><tr><td class="num"><span class="marker inline">8</span></td><td><b>Arrangement</b></td><td>Hier liegen deine Aufnahmen als blaue <i>Regionen</i>.</td></tr><tr><td class="num"><span class="marker inline">9</span></td><td><b>Smart Controls</b></td><td>Effekte und Einstellungen der ausgewählten Spur.</td></tr><tr><td class="num"><span class="marker inline">10</span></td><td><b>Ansicht</b></td><td>Library und Smart Controls ein- und ausblenden.</td></tr></table>
+</section>
+
+<section id="quick" class="pagebreak">
+  <h2><span class="chap">3</span> Dein erster Song in 6 Schritten</h2>
+  <ol class="steps">
+    <li><b>Tempo einstellen.</b> Im LCD auf die Tempozahl doppelklicken, z.&nbsp;B. <i>100</i> eintippen, Enter.</li>
+    <li><b>Metronom und Einzähler einschalten.</b> Das Metronom-Symbol und <span class="ui">1234</span> rechts neben dem LCD anklicken.</li>
+    <li><b>Spur scharf schalten.</b> Im Spur-Header den roten Punkt anklicken. Kopfhörer aufsetzen!</li>
+    <li><b>Aufnehmen.</b> <kbd>R</kbd> drücken &ndash; nach einem Takt Einzählen läuft die Aufnahme. Mit <kbd>Leertaste</kbd> stoppen.</li>
+    <li><b>Weitere Spuren.</b> Mit <span class="ui">+</span> eine neue Spur anlegen und die nächste Stimme aufnehmen.</li>
+    <li><b>Speichern und exportieren.</b> <kbd>⌘</kbd><kbd>S</kbd> speichert den Song, <kbd>⌘</kbd><kbd>E</kbd> exportiert ihn z.&nbsp;B. als MP3.</li>
+  </ol>
+  <div class="box tip"><b>Tipp:</b> Mit <kbd>Return</kbd> springst du jederzeit an den Anfang, mit <kbd>⌘</kbd><kbd>Z</kbd> machst du jeden Schritt rückgängig &ndash; es gibt unbegrenztes Rückgängig/Wiederholen.</div>
+</section>
+
+<section id="transport">
+  <h2><span class="chap">4</span> Abspielen, Cycle und LCD</h2>
+  <figure style="width:100%"><div class="shot" style="aspect-ratio:680/86;background-image:url(images/play.jpg);background-size:217.647% auto;background-position:50.000% 0.000%"><span class="marker" style="left:6.47%;top:81.40%">1</span><span class="marker" style="left:11.91%;top:81.40%">2</span><span class="marker" style="left:17.50%;top:81.40%">3</span><span class="marker" style="left:23.24%;top:81.40%">4</span><span class="marker" style="left:28.82%;top:81.40%">5</span><span class="marker" style="left:34.41%;top:81.40%">6</span><span class="marker" style="left:46.32%;top:81.40%">7</span><span class="marker" style="left:62.21%;top:81.40%">8</span><span class="marker" style="left:72.21%;top:81.40%">9</span><span class="marker" style="left:87.06%;top:81.40%">10</span><span class="marker" style="left:93.53%;top:81.40%">11</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Zurück</b></td><td>Einen Takt zurück (<kbd>,</kbd>).</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Vor</b></td><td>Einen Takt vor (<kbd>.</kbd>).</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Zum Anfang</b></td><td>Springt an den Songanfang (<kbd>Return</kbd>).</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Play / Stop</b></td><td>Startet und stoppt die Wiedergabe (<kbd>Leertaste</kbd>).</td></tr><tr><td class="num"><span class="marker inline">5</span></td><td><b>Aufnahme</b></td><td>Startet die Aufnahme auf der scharf geschalteten Spur (<kbd>R</kbd>).</td></tr><tr><td class="num"><span class="marker inline">6</span></td><td><b>Cycle</b></td><td>Wiederholt den gelben Bereich im Lineal endlos (<kbd>C</kbd>).</td></tr><tr><td class="num"><span class="marker inline">7</span></td><td><b>Position</b></td><td>Takt und Schlag. Mit dem Pfeil rechts im LCD auf Minuten:Sekunden umschalten.</td></tr><tr><td class="num"><span class="marker inline">8</span></td><td><b>Tempo</b></td><td>Ziehen (hoch/runter) oder doppelklicken und eintippen.</td></tr><tr><td class="num"><span class="marker inline">9</span></td><td><b>Taktart / Tonart</b></td><td>Anklicken, um sie aus einer Liste zu wählen.</td></tr><tr><td class="num"><span class="marker inline">10</span></td><td><b>Einzähler</b></td><td>Zählt vor jeder Aufnahme einen Takt ein.</td></tr><tr><td class="num"><span class="marker inline">11</span></td><td><b>Metronom</b></td><td>Klick bei der Wiedergabe (<kbd>K</kbd>).</td></tr></table>
+  <div class="nobreak">
+  <h3>Der Abspielpositionszeiger und der Cycle-Bereich</h3>
+  <figure style="width:100%"><div class="shot" style="aspect-ratio:860/120;background-image:url(images/play.jpg);background-size:172.093% auto;background-position:100.000% 7.250%"></div></figure>
+  <ul>
+    <li><b>Position setzen:</b> in den unteren Teil des Lineals klicken oder ziehen.</li>
+    <li><b>Cycle-Bereich festlegen:</b> im oberen Streifen des Lineals von links nach rechts ziehen &ndash; er wird gelb und ist sofort aktiv.
+      Einen bestehenden Bereich verschiebst du, indem du ihn anfasst und ziehst.</li>
+    <li><b>Zoomen:</b> mit dem kleinen Schieberegler oben rechts, mit <kbd>⌘</kbd> + Mausrad oder <kbd>⌘</kbd><kbd>+</kbd> / <kbd>⌘</kbd><kbd>-</kbd>.</li>
+  </ul>
+  </div>
+</section>
+
+<section id="tracks">
+  <h2><span class="chap">5</span> Spuren</h2>
+  <figure style="width:85%"><div class="shot" style="aspect-ratio:370/92;background-image:url(images/overview.jpg);background-size:400.000% auto;background-position:22.523% 10.628%"><span class="marker" style="left:45.95%;top:23.91%">1</span><span class="marker" style="left:18.92%;top:81.52%">2</span><span class="marker" style="left:26.49%;top:81.52%">3</span><span class="marker" style="left:34.05%;top:81.52%">4</span><span class="marker" style="left:41.62%;top:81.52%">5</span><span class="marker" style="left:62.16%;top:81.52%">6</span><span class="marker" style="left:92.70%;top:81.52%">7</span><span class="marker" style="left:7.84%;top:81.52%">8</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Name</b></td><td>Doppelklick zum Umbenennen.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Mute</b></td><td>Schaltet die Spur stumm (<kbd>M</kbd>).</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Solo</b></td><td>Nur diese Spur(en) hören (<kbd>S</kbd>).</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Aufnahme bereit</b></td><td>Schaltet die Spur für die Aufnahme scharf.</td></tr><tr><td class="num"><span class="marker inline">5</span></td><td><b>Monitoring</b></td><td>Du hörst das Mikrofon live mit &ndash; nur mit Kopfhörern verwenden!</td></tr><tr><td class="num"><span class="marker inline">6</span></td><td><b>Lautstärke</b></td><td>Fader mit Pegelanzeige. Doppelklick auf den Knopf = 0&nbsp;dB.</td></tr><tr><td class="num"><span class="marker inline">7</span></td><td><b>Panorama</b></td><td>Links/Rechts-Verteilung. Doppelklick = Mitte.</td></tr><tr><td class="num"><span class="marker inline">8</span></td><td><b>Symbol</b></td><td>Anfassen und nach oben/unten ziehen, um die Reihenfolge der Spuren zu ändern.</td></tr></table>
+  <ul>
+    <li><b>Neue Spur:</b> <span class="ui">+</span> über den Spuren, Doppelklick in die freie Fläche unter den Spuren oder <kbd>⌥</kbd><kbd>⌘</kbd><kbd>N</kbd>.</li>
+    <li><b>Spur löschen, verschieben, umbenennen:</b> Rechtsklick auf den Spur-Header.</li>
+    <li><b>Reihenfolge ändern:</b> Spur-Symbol ziehen oder <kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> / <kbd>↓</kbd>.</li>
+  </ul>
+</section>
+
+<section id="record">
+  <h2><span class="chap">6</span> Aufnehmen</h2>
+  <figure style="width:62%"><div class="shot" style="aspect-ratio:394/280;background-image:url(images/overview.jpg);background-size:375.635% auto;background-position:20.810% 100.000%"><span class="marker" style="left:4.06%;top:16.79%">1</span><span class="marker" style="left:4.06%;top:27.50%">2</span><span class="marker" style="left:4.06%;top:38.57%">3</span><span class="marker" style="left:4.06%;top:50.36%">4</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Record Level</b></td><td>Eingangspegel. Stelle ihn so ein, dass die Pegelanzeige beim lautesten Singen/Spielen nicht rot wird.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Input</b></td><td>Welches Gerät und welcher Kanal aufgenommen wird, z.&nbsp;B. <span class='ui'>1 (Scarlett Solo USB)</span>.</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Monitoring</b></td><td>Eingang live mithören.</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Noise Gate</b></td><td>Unterdrückt leises Rauschen in Pausen; Regler = Schwelle.</td></tr></table>
+  <h3>So nimmst du auf</h3>
+  <ol class="steps">
+    <li>Spur auswählen und den <b>roten Punkt</b> im Spur-Header anklicken (es ist immer nur eine Spur scharf).</li>
+    <li>Unten in den Smart Controls (<span class="ui">Track</span>) den <b>Input</b> wählen und den <b>Record Level</b> einstellen.</li>
+    <li>Abspielposition an die gewünschte Stelle setzen.</li>
+    <li><kbd>R</kbd> drücken. Mit eingeschaltetem Einzähler (<span class="ui">1234</span>) hörst du erst einen Takt Klick.</li>
+    <li>Mit <kbd>Leertaste</kbd> oder erneut <kbd>R</kbd> stoppen. Die Aufnahme erscheint als neue Region.</li>
+  </ol>
+  <div class="box tip"><b>Tipp:</b> Nimmst du über eine bestehende Region auf, wird der überlappende Teil ersetzt &ndash; genau wie in GarageBand. Mit <kbd>⌘</kbd><kbd>Z</kbd> holst du die alte Aufnahme zurück.</div>
+  <div class="box warn"><b>Achtung:</b> Monitoring über Lautsprecher erzeugt Rückkopplungen (lautes Pfeifen). Nutze dafür immer Kopfhörer.</div>
+</section>
+
+<section id="import">
+  <h2><span class="chap">7</span> Audiodateien importieren</h2>
+  <p>Ziehe eine oder mehrere Audiodateien (WAV, AIFF, MP3, M4A, FLAC&hellip;) direkt aus dem Finder bzw. Explorer
+  in das Arrangement &ndash; auf eine Spur oder in die freie Fläche darunter (dann entsteht eine neue Spur).
+  Alternativ: Menü <span class="ui">File &rarr; Import Audio File&hellip;</span> (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd>);
+  die Datei landet dann an der Abspielposition auf der ausgewählten Spur.</p>
+</section>
+
+<section id="regions" class="pagebreak">
+  <h2><span class="chap">8</span> Regionen bearbeiten</h2>
+  <p>Jede Aufnahme bzw. importierte Datei ist eine <b>Region</b>. Ausgewählte Regionen haben einen hellen Kopf.</p>
+  <figure style="width:88%"><div class="shot" style="aspect-ratio:480/306;background-image:url(images/select.jpg);background-size:308.333% auto;background-position:62.000% 9.446%"><span class="marker" style="left:59.38%;top:12.75%">1</span><span class="marker" style="left:22.08%;top:13.73%">2</span><span class="marker" style="left:100.83%;top:13.73%">3</span><span class="marker" style="left:30.21%;top:25.16%">4</span><span class="marker" style="left:97.50%;top:56.21%">5</span><span class="marker" style="left:22.92%;top:72.88%">6</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Verschieben</b></td><td>Region in der Mitte anfassen und ziehen &ndash; auch auf andere Spuren. Mit <kbd>⌥</kbd> gedrückt wird kopiert.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Fade-In</b></td><td>Obere linke Ecke nach rechts ziehen: Die Region wird sanft eingeblendet.</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Fade-Out</b></td><td>Obere rechte Ecke nach links ziehen: Die Region wird ausgeblendet.</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Fade-Kurve</b></td><td>Zeigt den Verlauf; die Wellenform folgt der Lautstärke.</td></tr><tr><td class="num"><span class="marker inline">5</span></td><td><b>Kürzen</b></td><td>Unteren linken oder rechten Rand ziehen (Mauszeiger &harr;).</td></tr><tr><td class="num"><span class="marker inline">6</span></td><td><b>Region-Lautstärke</b></td><td>Wird angezeigt, wenn sie nicht 0&nbsp;dB ist.</td></tr></table>
+  <h3>Auswählen</h3>
+  <ul>
+    <li><b>Klick</b> wählt eine Region aus, <kbd>⇧</kbd>- oder <kbd>⌘</kbd>-Klick fügt weitere hinzu.</li>
+    <li><b>Rahmen ziehen</b> in einer freien Fläche wählt alle berührten Regionen aus &ndash; auch über mehrere Spuren.</li>
+    <li><kbd>⌘</kbd><kbd>A</kbd> wählt alle Regionen aus. Alle folgenden Befehle wirken auf die ganze Auswahl.</li>
+  </ul>
+  <h3>Wichtige Befehle (auch per Rechtsklick)</h3>
+  <table class="simple">
+    <tr><td>An Abspielposition teilen</td><td><kbd>⌘</kbd><kbd>T</kbd></td></tr>
+    <tr><td>Ausschneiden / Kopieren / Einfügen</td><td><kbd>⌘</kbd><kbd>X</kbd> <kbd>⌘</kbd><kbd>C</kbd> <kbd>⌘</kbd><kbd>V</kbd></td></tr>
+    <tr><td>Duplizieren (direkt dahinter)</td><td><kbd>⌘</kbd><kbd>D</kbd></td></tr>
+    <tr><td>Löschen</td><td><kbd>⌫</kbd> oder <kbd>Entf</kbd></td></tr>
+    <tr><td>Region-Lautstärke ändern</td><td>Rechtsklick &rarr; <span class="ui">Region Gain&hellip;</span></td></tr>
+    <tr><td>Fades entfernen</td><td>Rechtsklick &rarr; <span class="ui">Remove Fades</span></td></tr>
+  </table>
+  <div class="box tip"><b>Tipp:</b> Das Magnet-Symbol über den Spuren (<kbd>G</kbd>) lässt Regionen am Taktraster einrasten. Zum freien Verschieben ausschalten.</div>
+</section>
+
+<section id="gain" class="nobreak">
+  <figure style="width:70%"><div class="shot" style="aspect-ratio:420/130;background-image:url(images/gain.jpg);background-size:352.381% auto;background-position:50.000% 50.000%"></div><figcaption>Region-Lautstärke: gilt für alle ausgewählten Regionen.</figcaption></figure>
+</section>
+
+<section id="smart" class="pagebreak">
+  <h2><span class="chap">9</span> Klang formen: Smart Controls</h2>
+  <p>Die Smart Controls unten zeigen die Effekte der <b>ausgewählten Spur</b>. Mit <kbd>B</kbd> blendest du sie ein und aus.</p>
+  <figure style="width:90%"><div class="shot" style="aspect-ratio:860/320;background-image:url(images/overview.jpg);background-size:172.093% auto;background-position:100.000% 100.000%"><span class="marker" style="left:14.19%;top:29.06%">1</span><span class="marker" style="left:31.16%;top:50.00%">2</span><span class="marker" style="left:38.14%;top:29.06%">3</span><span class="marker" style="left:46.51%;top:55.62%">4</span><span class="marker" style="left:22.33%;top:87.50%">5</span><span class="marker" style="left:74.65%;top:29.06%">6</span><span class="marker" style="left:75.81%;top:55.62%">7</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Compressor Amount</b></td><td>Gleicht laute und leise Stellen aus &ndash; mehr = dichter und präsenter.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Gain-Reduction-LEDs</b></td><td>Zeigen, wie stark der Kompressor gerade arbeitet.</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Low / Mid / High</b></td><td>Bässe, Mitten und Höhen anheben oder absenken (&plusmn;12&nbsp;dB).</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Mid Freq / Low Cut</b></td><td>Frequenz des Mitten-Reglers; Low Cut entfernt tiefes Brummen und Rumpeln.</td></tr><tr><td class="num"><span class="marker inline">5</span></td><td><b>Schalter</b></td><td>Kompressor bzw. EQ ein-/ausschalten.</td></tr><tr><td class="num"><span class="marker inline">6</span></td><td><b>Ambience</b></td><td>Kurzer Raumklang.</td></tr><tr><td class="num"><span class="marker inline">7</span></td><td><b>Reverb</b></td><td>Großer Hall.</td></tr></table>
+  <p class="small">Knöpfe: ziehen (hoch/rechts = mehr), <kbd>⇧</kbd> beim Ziehen = fein, Doppelklick = Standardwert.
+  Beim Darüberfahren zeigt ein Tooltip den genauen Wert.</p>
+  <h3>EQ-Ansicht</h3>
+  <figure style="width:90%"><div class="shot" style="aspect-ratio:860/290;background-image:url(images/eq.jpg);background-size:172.093% auto;background-position:100.000% 100.000%"></div><figcaption>Der Reiter <span class='ui'>EQ</span> zeigt die Wirkung des Equalizers als Kurve.</figcaption></figure>
+</section>
+
+<section id="master" class="nobreak">
+  <h3>Master: Gesamtklang</h3>
+  <figure style="width:90%"><div class="shot" style="aspect-ratio:860/290;background-image:url(images/master.jpg);background-size:172.093% auto;background-position:100.000% 100.000%"></div><figcaption>Reiter <span class='ui'>Master</span>: Gesamtlautstärke, Stärke von Ambience und Reverb für alle Spuren, Metronom-Lautstärke.</figcaption></figure>
+  <div class="box tip"><b>Tipp:</b> <b>Hall ganz ausschalten:</b> Für eine Spur <span class='ui'>Ambience</span> und <span class='ui'>Reverb</span> in den Smart Controls auf 0&nbsp;% drehen (oder den Patch <span class='ui'>Effects &rarr; Dry</span> wählen). Für den ganzen Song im Reiter <span class='ui'>Master</span> beide Regler auf 0&nbsp;%.</div>
+</section>
+
+<section id="library">
+  <h2><span class="chap">10</span> Die Library (Patches)</h2>
+  <div class="two">
+    <figure style="width:100%"><div class="shot" style="aspect-ratio:250/400;background-image:url(images/library.jpg);background-size:592.000% auto;background-position:0.000% 11.154%"><span class="marker" style="left:16.00%;top:42.50%">1</span><span class="marker" style="left:90.40%;top:50.50%">2</span><span class="marker" style="left:16.00%;top:58.25%">3</span><span class="marker" style="left:90.40%;top:73.00%">4</span></div></figure>
+    <div>
+      <p>Ein <b>Patch</b> ist eine fertige Klangeinstellung (Kompressor, EQ, Hall) für einen bestimmten Zweck &ndash;
+      z.&nbsp;B. <i>Bright Vocal</i> für Gesang oder <i>Fingerstyle Bass</i>.</p>
+      <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Aktueller Patch</b></td><td>der ausgewählten Spur.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Suche</b></td><td>Patches nach Namen finden.</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Zurück</b></td><td>zur Kategorienliste.</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Patches</b></td><td>Anklicken = auf die Spur anwenden.</td></tr></table>
+      <p>Danach kannst du alles in den Smart Controls feinjustieren. <span class="ui">Revert</span> (unten)
+      stellt den Original-Patch wieder her. Die Library blendest du mit <kbd>Y</kbd> ein und aus.</p>
+    </div>
+  </div>
+</section>
+
+<section id="save" class="nobreak">
+  <h2><span class="chap">11</span> Speichern und Öffnen</h2>
+  <ul>
+    <li><b>Speichern:</b> <kbd>⌘</kbd><kbd>S</kbd> &ndash; beim ersten Mal wählst du Namen und Ort.</li>
+    <li><b>Speichern unter:</b> <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>. <b>Öffnen:</b> <kbd>⌘</kbd><kbd>O</kbd>. <b>Neu:</b> <kbd>⌘</kbd><kbd>N</kbd>.</li>
+  </ul>
+  <p>Ein Song besteht aus zwei Teilen, die immer zusammengehören:</p>
+  <pre>Mein Song.gbproj        &larr; Projektdatei (Spuren, Regionen, Effekte, Tempo &hellip;)
+Mein Song Media/        &larr; alle Aufnahmen als WAV-Dateien</pre>
+  <div class="box warn"><b>Achtung:</b> Kopierst oder verschiebst du einen Song, nimm <b>immer beide</b> mit. Die .gbproj-Datei darfst du umbenennen, den Media-Ordner nicht.</div>
+  <p>Ungespeicherte Änderungen erkennst du am Zusatz &bdquo;Edited&ldquo; im Fenstertitel. Beim Schließen fragt die App nach.</p>
+</section>
+
+<section id="export" class="pagebreak">
+  <h2><span class="chap">12</span> Song exportieren</h2>
+  <p>Menü <span class="ui">File &rarr; Export Song to Disk&hellip;</span> (<kbd>⌘</kbd><kbd>E</kbd>):</p>
+  <figure style="width:76%"><div class="shot" style="aspect-ratio:492/190;background-image:url(images/export.jpg);background-size:300.813% auto;background-position:50.202% 50.000%"><span class="marker" style="left:2.64%;top:24.21%">1</span><span class="marker" style="left:2.64%;top:43.16%">2</span><span class="marker" style="left:2.64%;top:73.68%">3</span><span class="marker" style="left:97.15%;top:91.05%">4</span></div></figure>
+  <table class="legend"><tr><td class="num"><span class="marker inline">1</span></td><td><b>Format</b></td><td>WAV, AIFF, FLAC, Apple Lossless, MP3, AAC, Ogg Vorbis oder Opus.</td></tr><tr><td class="num"><span class="marker inline">2</span></td><td><b>Qualität</b></td><td>Bittiefe (verlustfrei) bzw. Bitrate (komprimiert).</td></tr><tr><td class="num"><span class="marker inline">3</span></td><td><b>Bereich</b></td><td>Ist der Cycle an, wird nur der gelbe Bereich exportiert, sonst der ganze Song.</td></tr><tr><td class="num"><span class="marker inline">4</span></td><td><b>Export</b></td><td>Speicherort wählen &ndash; fertig.</td></tr></table>
+  <table class="simple">
+    <tr><th>Wofür?</th><th>Empfehlung</th></tr>
+    <tr><td>Weitergeben, Handy, Streaming</td><td>MP3 320&nbsp;kbit/s oder AAC 256&nbsp;kbit/s</td></tr>
+    <tr><td>Archiv, Weiterbearbeitung</td><td>WAV 24-bit oder FLAC 24-bit</td></tr>
+    <tr><td>Apple-Geräte, verlustfrei</td><td>Apple Lossless (ALAC)</td></tr>
+    <tr><td>Möglichst kleine Dateien</td><td>Opus 96&ndash;128&nbsp;kbit/s</td></tr>
+  </table>
+  <div class="box note"><b>Hinweis:</b> Stumm geschaltete Spuren werden nicht exportiert, Solo wird berücksichtigt &ndash; exportiert wird genau das, was du hörst. Am Ende werden 2 Sekunden angehängt, damit der Hall ausklingen kann.</div>
+</section>
+
+<section id="keys" class="pagebreak">
+  <h2><span class="chap">13</span> Tastenkürzel</h2>
+  <div class="two">
+  <table class="simple keys">
+    <tr><th colspan="2">Wiedergabe</th></tr>
+    <tr><td>Play / Stop</td><td><kbd>Leertaste</kbd></td></tr>
+    <tr><td>Aufnahme</td><td><kbd>R</kbd></td></tr>
+    <tr><td>Zum Anfang</td><td><kbd>Return</kbd></td></tr>
+    <tr><td>Takt zurück / vor</td><td><kbd>,</kbd> <kbd>.</kbd></td></tr>
+    <tr><td>Cycle</td><td><kbd>C</kbd></td></tr>
+    <tr><td>Metronom</td><td><kbd>K</kbd></td></tr>
+    <tr><th colspan="2">Ansicht</th></tr>
+    <tr><td>Library</td><td><kbd>Y</kbd></td></tr>
+    <tr><td>Smart Controls</td><td><kbd>B</kbd></td></tr>
+    <tr><td>Einrasten (Snap)</td><td><kbd>G</kbd></td></tr>
+    <tr><td>Zoom</td><td><kbd>⌘</kbd><kbd>+</kbd> <kbd>⌘</kbd><kbd>-</kbd></td></tr>
+    <tr><th colspan="2">Spuren</th></tr>
+    <tr><td>Neue Spur</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>N</kbd></td></tr>
+    <tr><td>Spur löschen</td><td><kbd>⌘</kbd><kbd>⌫</kbd></td></tr>
+    <tr><td>Spur hoch / runter</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> <kbd>⌥</kbd><kbd>⌘</kbd><kbd>↓</kbd></td></tr>
+    <tr><td>Mute / Solo</td><td><kbd>M</kbd> <kbd>S</kbd></td></tr>
+  </table>
+  <table class="simple keys">
+    <tr><th colspan="2">Bearbeiten</th></tr>
+    <tr><td>Rückgängig / Wiederholen</td><td><kbd>⌘</kbd><kbd>Z</kbd> <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></td></tr>
+    <tr><td>Alle Regionen auswählen</td><td><kbd>⌘</kbd><kbd>A</kbd></td></tr>
+    <tr><td>Ausschneiden</td><td><kbd>⌘</kbd><kbd>X</kbd></td></tr>
+    <tr><td>Kopieren / Einfügen</td><td><kbd>⌘</kbd><kbd>C</kbd> <kbd>⌘</kbd><kbd>V</kbd></td></tr>
+    <tr><td>Duplizieren</td><td><kbd>⌘</kbd><kbd>D</kbd></td></tr>
+    <tr><td>Teilen</td><td><kbd>⌘</kbd><kbd>T</kbd></td></tr>
+    <tr><td>Löschen</td><td><kbd>⌫</kbd></td></tr>
+    <tr><th colspan="2">Datei</th></tr>
+    <tr><td>Neu / Öffnen</td><td><kbd>⌘</kbd><kbd>N</kbd> <kbd>⌘</kbd><kbd>O</kbd></td></tr>
+    <tr><td>Speichern</td><td><kbd>⌘</kbd><kbd>S</kbd></td></tr>
+    <tr><td>Speichern unter</td><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd></td></tr>
+    <tr><td>Audio importieren</td><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd></td></tr>
+    <tr><td>Song exportieren</td><td><kbd>⌘</kbd><kbd>E</kbd></td></tr>
+    <tr><th colspan="2">Maus</th></tr>
+    <tr><td>Scrollen / horizontal</td><td>Mausrad / <kbd>⇧</kbd>+Mausrad</td></tr>
+    <tr><td>Zoomen</td><td><kbd>⌘</kbd>+Mausrad</td></tr>
+  </table>
+  </div>
+  <p class="small">Unter Windows: <kbd>Strg</kbd> statt <kbd>⌘</kbd>, <kbd>Alt</kbd> statt <kbd>⌥</kbd>, <kbd>Entf</kbd> statt <kbd>⌫</kbd>.</p>
+</section>
+
+<section id="help" class="pagebreak">
+  <h2><span class="chap">14</span> Tipps und Problemlösung</h2>
+  <dl class="faq">
+    <dt>Ich höre nichts.</dt>
+    <dd>Master-Lautstärke oben rechts prüfen, Mute/Solo der Spuren prüfen. Die App nutzt das Standard-Ausgabegerät des
+        Systems &ndash; ggf. in den System-Toneinstellungen das richtige Gerät wählen und die App neu starten.</dd>
+    <dt>Die Aufnahme bleibt leer bzw. es kommt eine Meldung zum Mikrofon.</dt>
+    <dd>Mac: <i>Systemeinstellungen &rarr; Datenschutz &amp; Sicherheit &rarr; Mikrofon</i> &rarr; Thomis GaragenBand erlauben.
+        Windows: <i>Einstellungen &rarr; Datenschutz &rarr; Mikrofon</i>. Außerdem den richtigen <span class="ui">Input</span> wählen.</dd>
+    <dt>Es pfeift oder koppelt.</dt>
+    <dd>Monitoring ist über Lautsprecher aktiv &ndash; Kopfhörer verwenden oder Monitoring ausschalten.</dd>
+    <dt>Die Aufnahme ist leicht verschoben.</dt>
+    <dd>Geräte haben eine kleine Verzögerung. Region einfach mit ausgeschaltetem Einrasten (<kbd>G</kbd>) zurechtschieben.</dd>
+    <dt>Es klingt verzerrt.</dt>
+    <dd>Pegelanzeigen dürfen nicht rot werden: Record Level, Spur- oder Master-Lautstärke reduzieren.</dd>
+    <dt>Zu viel Hall.</dt>
+    <dd>Ambience/Reverb der Spur oder im Master-Reiter herunterdrehen (siehe Kapitel&nbsp;9).</dd>
+    <dt>Ich habe mich vertan.</dt>
+    <dd><kbd>⌘</kbd><kbd>Z</kbd> &ndash; beliebig oft.</dd>
+  </dl>
+  <p class="end">Viel Spaß beim Musikmachen!</p>
+</section>
+</body></html>
