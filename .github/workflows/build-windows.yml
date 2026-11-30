@@ -1,0 +1,68 @@
+# Builds, tests and packages Thomis GaragenBand for Windows (x64, MSVC).
+# The result is a ZIP with the ready-to-run app (Qt + FFmpeg DLLs included),
+# downloadable from the "Actions" tab of the repository.
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      QT_VERSION: "6.8.3"
+      FFMPEG_ZIP: ffmpeg-n8.1-latest-win64-lgpl-shared-8.1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+          cache: true
+
+      - name: Install FFmpeg (shared, LGPL, incl. LAME/Opus/Vorbis)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/$env:FFMPEG_ZIP.zip"
+          Invoke-WebRequest -Uri $url -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath "$env:RUNNER_TEMP"
+          "FFMPEG_ROOT=$env:RUNNER_TEMP\$env:FFMPEG_ZIP" | Out-File -FilePath $env:GITHUB_ENV -Append
+          # Make the DLLs available to the tests.
+          "$env:RUNNER_TEMP\$env:FFMPEG_ZIP\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFFMPEG_ROOT="%FFMPEG_ROOT%"
+        shell: cmd
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Package
+        run: cmake --install build --prefix dist
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThomisGaragenBand-windows-x64
+          path: dist
+          if-no-files-found: error
